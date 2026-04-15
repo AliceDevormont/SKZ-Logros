@@ -1,0 +1,202 @@
+/* --- VARIABLES --- */
+:root {
+    /* Modo Oscuro (Base) */
+    --bg-main: #0a0a0a;
+    --bg-sidebar: #141414;
+    --bg-card: #1e1e1e;
+    --text-main: #ffffff;
+    --text-muted: #aaaaaa;
+    --title-color: #ffcc00; /* Dorado */
+    --border-cat: #ff4500; /* Cálido (Naranja rojizo) */
+    --border-ui: #333333;
+    --trans: 0.4s ease; /* Transición suave */
+}
+
+body.light-mode {
+    /* Modo Claro */
+    --bg-main: #f5f5f5;
+    --bg-sidebar: #e0e0e0;
+    --bg-card: #ffffff;
+    --text-main: #000000;
+    --text-muted: #555555;
+    --title-color: #003366; /* Azul Oscuro */
+    --border-cat: #0088ff; /* Frío (Azul) */
+    --border-ui: #cccccc;
+}
+
+/* --- ESTILOS GENERALES --- */
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-family: Arial, sans-serif;
+    margin: 0;
+    transition: background-color var(--trans), color var(--trans);
+    overflow-x: hidden;
+}
+
+.pixel-text { font-family: 'Press Start 2P', cursive; }
+.pixel-text-sm { font-family: 'Press Start 2P', cursive; font-size: 0.7rem; line-height: 1.4; }
+
+h1, h2, h3, p { transition: color var(--trans); }
+
+/* --- CONTENEDOR PRINCIPAL Y VISTAS --- */
+.main-wrapper {
+    width: 100%;
+    min-height: 100vh;
+    transition: max-width 0.3s;
+}
+.content-area { max-width: 800px; margin: 0 auto; padding: 20px; padding-top: 60px; }
+
+/* Modos de Vista Forzados */
+body.view-mobile .main-wrapper { max-width: 480px; margin: 0 auto; border-left: 2px solid var(--border-ui); border-right: 2px solid var(--border-ui); }
+body.view-tablet .main-wrapper { max-width: 800px; margin: 0 auto; border-left: 2px solid var(--border-ui); border-right: 2px solid var(--border-ui); }
+
+/* Título */
+.main-title { color: var(--title-color); text-align: center; font-size: 1.8rem; margin: 40px 0; }
+
+/* --- ELEMENTOS FLOTANTES SUPERIORES --- */
+.shortcuts-container {
+    position: fixed; top: 15px; left: 15px;
+    display: flex; flex-wrap: wrap; gap: 8px;
+    z-index: 998; max-width: 60%;
+}
+.shortcut-btn {
+    background: var(--bg-card); color: var(--text-main);
+    border: 2px solid var(--border-cat); padding: 8px 12px;
+    text-decoration: none; font-size: 0.65rem; transition: var(--trans);
+}
+
+.menu-trigger {
+    position: fixed; top: 15px; right: 15px; z-index: 999;
+    background: var(--bg-card); color: var(--text-main);
+    border: 2px solid var(--border-cat); padding: 10px 15px;
+    cursor: pointer; font-family: Arial; font-weight: bold; transition: var(--trans);
+}
+
+/* --- MENÚ LATERAL (SIDEBAR) --- */
+.sidebar {
+    position: fixed; right: -350px; top: 0;
+    width: 300px; height: 100%;
+    background: var(--bg-sidebar); z-index: 1000;
+    transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border-left: 2px solid var(--border-ui); padding: 25px;
+    overflow: visible !important; /* Permite que la tortuga se asome por debajo */
+}
+.sidebar.active { right: 0; }
+
+.sidebar-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--border-ui); padding-bottom: 10px; margin-bottom: 20px; }
+.close-btn { background: none; border: none; color: var(--text-main); font-size: 2rem; cursor: pointer; }
+
+.menu-section { margin-bottom: 30px; }
+.menu-section h3 { border-bottom: 1px solid var(--border-ui); padding-bottom: 10px; }
+#categories-list { list-style: none; padding: 0; }
+#categories-list li a { color: var(--text-main); text-decoration: none; display: block; padding: 8px 0; transition: color 0.2s; }
+#categories-list li a:hover { color: var(--border-cat); }
+
+.config-item { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.pixel-btn, .pixel-input { background: var(--bg-main); color: var(--text-main); border: 2px solid var(--border-ui); padding: 8px; cursor: pointer; font-family: Arial; }
+.pixel-btn.danger { color: #ff4444; border-color: #aa0000; }
+
+/* --- La Tortuga Secreta (Visibilidad Mejorada) --- */
+.turtle-container {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 50px; /* Un poco más de espacio para la cabeza */
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    pointer-events: none;
+}
+
+#secret-turtle {
+    font-size: 3.2rem;
+    cursor: pointer;
+    pointer-events: auto;
+    /* Opacidad ajustada: se ve la silueta pero es tenue */
+    opacity: 0.55; 
+    filter: brightness(0.6) grayscale(0.3); 
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s, filter 0.3s;
+    
+    /* Solo se asoma el borde superior */
+    transform: translateY(32px); 
+}
+
+#secret-turtle:hover {
+    opacity: 1;
+    filter: brightness(1) grayscale(0);
+    transform: translateY(5px); /* Emerge casi por completo al pasar el mouse */
+}
+
+/* Checkbox Secreto */
+.check-logro.secreto {
+    pointer-events: none; /* Hace imposible darle clic al checkbox con el ratón */
+    opacity: 0.8;
+}
+
+/* --- LOGROS Y CATEGORÍAS --- */
+.categoria { margin-bottom: 50px; }
+.categoria-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--border-ui); margin-bottom: 20px; }
+.anchor-btn { background: none; border: none; font-size: 1.5rem; cursor: pointer; opacity: 0.3; transition: 0.2s; }
+.anchor-btn.active { opacity: 1; }
+
+.logro {
+    background: var(--bg-card);
+    border-left: 5px solid var(--border-cat);
+    padding: 20px;
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: space-between; /* Texto a la izquierda, Check a la derecha */
+    align-items: center;
+    border-radius: 4px;
+    transition: transform 0.2s, background var(--trans), border-color var(--trans), opacity 0.3s;
+}
+
+/* Emojis Grandes */
+.emoji-logro {
+    font-size: 2rem; /* Tamaño grande para los emojis */
+    vertical-align: middle;
+    margin-right: 12px;
+    display: inline-block;
+}
+
+.logro.completado {
+    opacity: 0.6;
+    border-left-color: var(--text-muted);
+}
+
+/* Estilos para logros bloqueados */
+.logro.locked {
+    opacity: 0.4;
+    filter: grayscale(100%);
+    pointer-events: none; /* Impide clics */
+    border-left-color: #555;
+}
+.req-alert { color: #ff4444; font-size: 0.8rem; font-weight: bold; margin-top: 5px; display: block; }
+
+.logro-info { flex: 1; padding-right: 20px; display: flex; flex-direction: column; gap: 8px; }
+.subtitulo { color: var(--text-muted); margin: 8px 0; font-size: 0.9rem; }
+
+/* Checkbox Gigante */
+.logro-action { display: flex; align-items: center; justify-content: center; }
+.check-logro { width: 50px; height: 50px; cursor: pointer; accent-color: var(--border-cat); margin: 0; }
+
+/* Zona de Evidencia */
+.evidencia-wrapper {
+    margin-top: 10px;
+    display: none; /* Se activa con .completado */
+    gap: 10px;
+}
+.logro.completado .evidencia-wrapper { display: flex; }
+.file-input { display: none; }
+.upload-btn, .view-img-btn { background: #333; color: white; padding: 8px 12px; border-radius: 4px; font-size: 0.8rem; cursor: pointer; border: 1px solid #555; }
+.view-img-btn { background: var(--border-cat); border-color: transparent; }
+
+/* --- MODALES --- */
+.modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 2000; display: flex; justify-content: center; align-items: center; backdrop-filter: blur(3px); }
+.hidden { display: none !important; }
+.close-modal { position: absolute; top: 20px; right: 30px; font-size: 40px; color: white; cursor: pointer; font-weight: bold; }
+.modal-content { max-width: 90%; max-height: 85%; border: 3px solid var(--border-cat); border-radius: 8px; }
